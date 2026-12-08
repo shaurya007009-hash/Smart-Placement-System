@@ -1,4 +1,4 @@
-
+email-validator
 fastapi
 uvicorn[standard]
 sqlalchemy
