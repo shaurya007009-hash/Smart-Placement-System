@@ -2,28 +2,21 @@
 import os
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
-from sqlalchemy.engine import URL
 from sqlalchemy.orm import sessionmaker, declarative_base
 
 load_dotenv()
 
-DB_USER = os.getenv("DB_USER", "root")
-DB_PASSWORD = os.getenv("DB_PASSWORD")
-DB_HOST = os.getenv("DB_HOST", "localhost")
-DB_NAME = os.getenv("DB_NAME", "smart_placement")
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-if not DB_PASSWORD:
-    raise ValueError("DB_PASSWORD .env file mein set nahi hai.")
+if not DATABASE_URL:
+    raise ValueError("DATABASE_URL environment variable is missing.")
 
-DATABASE_URL = URL.create(
-    "mysql+pymysql",
-    username=DB_USER,
-    password=DB_PASSWORD,
-    host=DB_HOST,
-    database=DB_NAME
+# Neon PostgreSQL connection
+engine = create_engine(
+    DATABASE_URL,
+    pool_pre_ping=True,
+    connect_args={"sslmode": "require"}
 )
-
-engine = create_engine(DATABASE_URL)
 
 SessionLocal = sessionmaker(
     autocommit=False,
